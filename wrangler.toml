@@ -6,3 +6,13 @@ preview_urls = false
 
 [observability]
 enabled = true
+
+# Access control is opt-in: the gateway stays open until these are set.
+#
+#   npx wrangler secret put MIRROR_KEY
+#
+# Requests then need the key as an X-Mirror-Key header, a ?key= query parameter,
+# or a path segment (/k/<key>/..., and /v2/<key>/... for `docker pull`).
+#
+# [vars]
+# ALLOWED_UPSTREAM_HOSTS = "image.tmdb.org,api.themoviedb.org,*.pixhost.to,datasets.imdbws.com,raw.githubusercontent.com"

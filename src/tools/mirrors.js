@@ -1,5 +1,6 @@
 import { getToolBaseUrl, renderToolNav } from "../navigation.js";
 import { fetchNoStore } from "../proxy-utils.js";
+import { isHostAllowed, isPublicHttpUrl, notFoundResponse, parseAllowedHosts } from "../access.js";
 
 /**
  * Universal Linux Mirrors Proxy (Light & Fresh Edition)
@@ -47,7 +48,11 @@ export default {
 
         try {
             const targetUrl = new URL(targetUrlStr);
-            
+
+            if (!isPublicHttpUrl(targetUrlStr) || !isHostAllowed(targetUrl.hostname, parseAllowedHosts(env))) {
+                return notFoundResponse();
+            }
+
             // 3. 构造请求头 (透传模式)
             const newHeaders = new Headers();
             for (const [key, value] of request.headers.entries()) {

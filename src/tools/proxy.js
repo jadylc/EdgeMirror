@@ -1,6 +1,7 @@
 import { getLanguage, LANGUAGES } from "../i18n.js";
 import { getToolBaseUrl, renderToolNav } from "../navigation.js";
 import { escapeHtml, fetchNoStore } from "../proxy-utils.js";
+import { isHostAllowed, isPublicHttpUrl, notFoundResponse, parseAllowedHosts } from "../access.js";
 
 const PREFLIGHT_INIT = {
   headers: new Headers({
@@ -71,7 +72,7 @@ const EXAMPLES = [
 ];
 
 export default {
-  async fetch(request) {
+  async fetch(request, env) {
     const url = new URL(request.url);
     const userAgent = (request.headers.get("User-Agent") || "").toLowerCase();
 
@@ -85,6 +86,13 @@ export default {
       targetUrlStr = correctUrlScheme(targetUrlStr);
 
       if (url.search) targetUrlStr += url.search;
+
+      if (!isPublicHttpUrl(targetUrlStr)) {
+        return notFoundResponse();
+      }
+      if (!isHostAllowed(new URL(targetUrlStr).hostname, parseAllowedHosts(env))) {
+        return notFoundResponse();
+      }
 
       try {
         const newHeaders = new Headers(request.headers);

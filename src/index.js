@@ -1,4 +1,5 @@
 import portal from "./tools/portal.js";
+import { authorize, notFoundResponse } from "./access.js";
 import { CATALOG_DEFINITION, HEALTH_PATHS, HELP_DEFINITION, PROJECT, TOOL_DEFINITIONS } from "./config.js";
 import docker from "./tools/docker.js";
 import github from "./tools/github.js";
@@ -54,7 +55,11 @@ PATH_ROUTES.set("box", { key: "portal", handler: portal });
 
 export default {
   async fetch(request, env, ctx) {
-    return enforceNoStore(await routeRequest(request, env, ctx));
+    const authorized = authorize(request, env);
+    if (!authorized) {
+      return notFoundResponse();
+    }
+    return enforceNoStore(await routeRequest(authorized, env, ctx));
   },
 };
 
