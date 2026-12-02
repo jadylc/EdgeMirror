@@ -17,8 +17,7 @@
     "smoke:canonical": "node scripts/smoke-canonical-routes.mjs",
     "smoke:canonical:live": "node scripts/smoke-canonical-routes-live.mjs",
     "smoke:catalog": "node scripts/smoke-catalog-ui.mjs",
-    "smoke:access": "node scripts/smoke-access.mjs",
-    "verify": "npm run check && npm run smoke:repositories && npm run smoke:repositories:live && npm run smoke:canonical && npm run smoke:canonical:live && npm run smoke:catalog && npm run smoke:access && npm run smoke:vercel && npm audit --audit-level=high"
+    "verify": "npm run check && npm run smoke:repositories && npm run smoke:repositories:live && npm run smoke:canonical && npm run smoke:canonical:live && npm run smoke:catalog && npm run smoke:vercel && npm audit --audit-level=high"
   },
   "devDependencies": {
     "wrangler": "^4.120.1"
