@@ -17,6 +17,7 @@
     "smoke:canonical": "node scripts/smoke-canonical-routes.mjs",
     "smoke:canonical:live": "node scripts/smoke-canonical-routes-live.mjs",
     "smoke:catalog": "node scripts/smoke-catalog-ui.mjs",
+    "smoke:ip-block": "node scripts/smoke-ip-block.mjs",
     "verify": "npm run check && npm run smoke:repositories && npm run smoke:repositories:live && npm run smoke:canonical && npm run smoke:canonical:live && npm run smoke:catalog && npm run smoke:vercel && npm audit --audit-level=high"
   },
   "devDependencies": {

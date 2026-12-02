@@ -6,3 +6,9 @@ preview_urls = false
 
 [observability]
 enabled = true
+
+# Client IP blocklist. Cloudflare overwrites CF-Connecting-IP at the edge, so
+# this header is the trustworthy source address. Blocked clients get a bare 404.
+#
+# [vars]
+# BLOCKED_IPS = "112.65.91.51,112.65.0.0/16,203.0.113.*"

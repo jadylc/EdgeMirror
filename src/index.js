@@ -1,4 +1,5 @@
 import portal from "./tools/portal.js";
+import { isBlockedClient, notFoundResponse } from "./ip-block.js";
 import { CATALOG_DEFINITION, HEALTH_PATHS, HELP_DEFINITION, PROJECT, TOOL_DEFINITIONS } from "./config.js";
 import docker from "./tools/docker.js";
 import github from "./tools/github.js";
@@ -54,6 +55,9 @@ PATH_ROUTES.set("box", { key: "portal", handler: portal });
 
 export default {
   async fetch(request, env, ctx) {
+    if (isBlockedClient(request, env)) {
+      return notFoundResponse();
+    }
     return enforceNoStore(await routeRequest(request, env, ctx));
   },
 };
